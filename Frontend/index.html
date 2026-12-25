@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <meta name="description" content="Sawaal is a chat assistant for Urdu and English, with its own C++ server.">
+    <title>Sawaal</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <aside id="sidebar" class="sidebar" aria-label="Chats">
+        <div class="brand">
+            <img src="icon.svg" alt="" width="32" height="32">
+            <span>Sawaal</span>
+            <button id="close-menu" class="icon-button only-small" type="button" aria-label="Close chat list"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <button id="new-chat" class="new-chat" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+        <ul id="chat-list" class="chat-list"></ul>
+        <p class="sidebar-note">Chats are saved in this browser only.</p>
+    </aside>
+    <div id="shade" class="shade" hidden></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button id="open-menu" class="icon-button only-small" type="button" aria-label="Open chat list" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            <h1 id="chat-title" dir="auto">New chat</h1>
+            <button id="export" class="icon-button" type="button" aria-label="Download this chat" title="Download this chat" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+            <button id="theme" class="icon-button" type="button" aria-label="Switch between light and dark" title="Switch between light and dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+        </header>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <div id="scroller" class="scroller">
+            <section id="welcome" class="welcome">
+                <div class="tiles"><p class="plate" lang="ur" dir="rtl">سوال</p></div>
+                <h2>What do you want to ask?</h2>
+                <p class="lead">Sawaal means “question” in Urdu. Ask in Urdu, English or a mix of both.</p>
+                <div id="suggestions" class="suggestions">
+                    <button type="button" dir="auto">Explain pointers in C++ with a small example</button>
+                    <button type="button" dir="auto" lang="ur">روشنی کی رفتار آسان الفاظ میں سمجھائیں</button>
+                    <button type="button" dir="auto">Compare RAM and storage in a table</button>
+                    <button type="button" dir="auto" lang="ur">امتحان کی تیاری کے لیے ایک ہفتے کا شیڈول بنائیں</button>
+                </div>
+            </section>
+            <div id="messages" class="messages"></div>
+        </div>
+
+        <button id="to-bottom" class="to-bottom" type="button" hidden>Go to latest</button>
+
+        <form id="composer" class="composer">
+            <div class="composer-box">
+                <label for="prompt" class="visually-hidden">Your question</label>
+                <textarea id="prompt" rows="1" dir="auto" placeholder="Ask a question" maxlength="12000" enterkeyhint="send"></textarea>
+                <button id="send" class="send" type="submit" aria-label="Send" title="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+                <button id="stop" class="send" type="button" aria-label="Stop answering" title="Stop answering" hidden><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+            <p class="hint">Answers come from Google Gemini and can be wrong. Check anything important.</p>
+        </form>
+    </main>
+
+    <div id="toast" class="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+    <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>
